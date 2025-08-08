@@ -30,10 +30,10 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Get all users
+// Get all users (with refresh token for debugging)
 router.get('/users', async (req, res) => {
   try {
-    const users = await User.find().select('-password'); // Exclude password
+    const users = await User.find().select('-password'); // Only exclude password
     res.status(200).json(users);
   } catch (err) {
     console.error('Fetch users error:', err.message);
